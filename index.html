@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Stok Galon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>💧 Aplikasi Stok Galon</h1>
+
+        <div class="card">
+            <h2>Manajemen Stok</h2>
+            <p>Stok Tersedia Saat Ini: <strong id="stok-tersedia">0</strong> Galon</p>
+            <div class="form-grup">
+                <input type="number" id="input-stok-awal" placeholder="Setel Stok Awal/Baru">
+                <button id="btn-set-stok">Setel Stok</button>
+            </div>
+            <button id="btn-reset-stok" class="btn-danger">Reset Jumlah Galon (Jadi 0)</button>
+        </div>
+
+        <div class="card">
+            <h2>Input Transaksi</h2>
+            <div class="form-grup">
+                <label for="input-nama">Nama Pengambil:</label>
+                <input type="text" id="input-nama" placeholder="Masukkan nama">
+            </div>
+            <div class="form-grup">
+                <label for="input-jumlah">Jumlah Galon:</label>
+                <input type="number" id="input-jumlah" min="1" value="1">
+            </div>
+            <div class="form-grup">
+                <label for="input-tipe">Tipe Transaksi:</label>
+                <select id="input-tipe">
+                    <option value="keluar">Keluar (Diambil)</option>
+                    <option value="masuk">Masuk (Dikembalikan)</option>
+                </select>
+            </div>
+            <button id="btn-submit-transaksi" class="btn-primary">Catat Transaksi</button>
+        </div>
+
+        <div class="card">
+            <h2>Laporan & Tindakan</h2>
+            <div class="btn-grup">
+                <button id="btn-export-excel" class="btn-success">Unduh Laporan (.xlsx)</button>
+                <button id="btn-kirim-wa" class="btn-wa">Kirim Laporan WA</button>
+                <button id="btn-reset-laporan" class="btn-danger">Reset Riwayat Laporan</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Riwayat Laporan Transaksi</h2>
+            <div class="table-container">
+                <table id="tabel-laporan">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Nama</th>
+                            <th>Tipe</th>
+                            <th>Jumlah</th>
+                            <th>Sisa Stok</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="area-cetak-struk">
+        <h3>Struk Ambil Galon</h3>
+        <p>--------------------------</p>
+        <p>Tanggal: <span id="struk-tanggal"></span></p>
+        <p>Nama: <span id="struk-nama"></span></p>
+        <p>Jumlah: <span id="struk-jumlah"></span> Galon</p>
+        <p>--------------------------</p>
+        <p><strong>Sisa Stok: <span id="struk-sisa-stok"></span> Galon</strong></p>
+        <p>Terima kasih!</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

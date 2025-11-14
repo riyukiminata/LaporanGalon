@@ -1,0 +1,140 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+h1, h2 {
+    color: #0056b3;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.form-grup {
+    margin-bottom: 15px;
+}
+
+.form-grup label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Agar padding tidak menambah lebar */
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    margin-right: 5px;
+    color: white;
+    background-color: #555;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.btn-primary { background-color: #007bff; }
+.btn-success { background-color: #28a745; }
+.btn-danger { background-color: #dc3545; }
+.btn-wa { background-color: #25D366; }
+.btn-grup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#stok-tersedia {
+    font-size: 1.5em;
+    color: #0056b3;
+}
+
+/* Tabel Laporan */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #f0f0f0;
+    font-weight: 700;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+/* Area Struk untuk Cetak */
+#area-cetak-struk {
+    display: none; /* Sembunyi secara default */
+    font-family: 'Courier New', Courier, monospace;
+    width: 300px;
+    padding: 15px;
+    border: 1px dashed #000;
+}
+
+/* Aturan khusus saat mencetak (print) */
+@media print {
+    /* Sembunyikan semua elemen KECUALI area struk */
+    body * {
+        visibility: hidden;
+    }
+    
+    #area-cetak-struk, #area-cetak-struk * {
+        visibility: visible;
+    }
+    
+    /* Posisikan struk di sudut kiri atas halaman cetak */
+    #area-cetak-struk {
+        position: absolute;
+        left: 0;
+        top: 0;
+        display: block !important; /* Paksa tampilkan */
+        border: none;
+    }
+}
